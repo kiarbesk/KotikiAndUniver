@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="author" content="Kiar" />
+    <title>Почему я до сих пор не отчислилась</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <style>
+        #auth-links {
+            text-align: right;
+            padding: 10px;
+        }
+        .messages {
+            margin: 10px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="auth-links">
+        <span id="auth-status">Загрузка...</span>
+    </div>
+
+    <header>
+        <h1>Почему я до сих пор не отчислилась</h1>
+        <nav>
+            <ul>
+                <a href="/prichini/">Причины</a>
+                <a href="/kotiki/">Котики</a>
+                <a href="/sledstviya/">Следствия</a>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="alike">
+            <video width="20%" controls preload="metadata" autoplay muted loop>
+                <source src="/media/utro.mp4" type="video/mp4" />
+                Ваш браузер не поддерживает видео.
+            </video>
+        </section>
+
+        <section id="about">
+            <h2>
+                Преимущества жизни в качестве лесной хтони вместо высшего
+                образования:
+            </h2>
+            <ul>
+                <li>Всегда в моде</li>
+                <li>Всегда в центре внимания</li>
+                <li>Нравишься всем esoteric bimbo girls</li>
+                <li>Можешь съесть своих врагов</li>
+                <li>И свою домашку</li>
+                <li>Чистый воздух, отсутствие светового и фонового шума</li>
+            </ul>
+
+            <div class="hover-button">
+                Содержание
+                <div class="hover-popup">50% мох, 50% кофеин.</div>
+            </div>
+
+            <div id="like-section">
+                <div>
+                    <button id="like-btn">👍 Лайк</button>
+                    <span id="likes-count">0</span>
+                    <button id="dislike-btn">
+                        👎 Дислайк (не надо так)
+                    </button>
+                    <span id="dislikes-count">0</span>
+                </div>
+                <p style="margin-top: 15px; font-size: 14px; color: #666">
+                    Ты уже голосовал: <strong id="user-vote">—</strong>
+                </p>
+            </div>
+
+            <div
+                id="login-prompt"
+                style="display: none; text-align: center; margin: 20px"
+            >
+                <p>
+                    🔒 <a href="/Login/">Войдите</a>, чтобы поставить лайк
+                </p>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Свяжитесь с Нами</h2>
+            <p>Но лучше не надо</p>
+            <address>Email: marybesk@gmail.com</address>
+
+            <input
+                type="text"
+                id="telegramUsername"
+                placeholder="Как вас называть?"
+                required
+            />
+            <br />
+            <input
+                type="text"
+                id="telegramMessage"
+                placeholder="Можно что-нибудь написать"
+            />
+            <button id="telegramSendBtn">Улетело</button>
+        </section>
+    </main>
+
+    <footer><p>&copy; 2026.</p></footer>
+
+    <script>
+        const token = localStorage.getItem("auth_token");
+        const username = localStorage.getItem("username");
+        const authStatusEl = document.getElementById("auth-status");
+        const likeSection = document.getElementById("like-section");
+        const loginPrompt = document.getElementById("login-prompt");
+
+        if (token && username) {
+            authStatusEl.innerHTML = `Привет, ${username}! <a href="#" onclick="logout()">Выйти</a>`;
+            likeSection.style.display = "block";
+            loginPrompt.style.display = "none";
+        } else {
+            authStatusEl.innerHTML =
+                '<a href="/Login/">Войти</a> | <a href="/Registration/">Регистрация</a>';
+            likeSection.style.display = "none";
+            loginPrompt.style.display = "block";
+        }
+
+        function logout() {
+            const token = localStorage.getItem("auth_token");
+            fetch("/api/auth/logout/", {
+                method: "POST",
+                headers: { Authorization: "Token " + token },
+            }).finally(() => {
+                localStorage.removeItem("auth_token");
+                localStorage.removeItem("username");
+                location.reload();
+            });
+        }
+
+        // Отправка в Telegram — ТОЛЬКО для авторизованных
+        document.getElementById("telegramSendBtn").addEventListener("click", async () => {
+            const token = localStorage.getItem("auth_token");
+            if (!token) {
+                alert("Нужно войти!");
+                return;
+            }
+
+            const username = document.getElementById("telegramUsername").value || "Аноним";
+            const message = document.getElementById("telegramMessage").value;
+
+            const res = await fetch("/api/telegram/send/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Token " + token
+                },
+                body: JSON.stringify({ username, message }),
+            });
+
+            if (res.ok) {
+                alert("Сообщение улетело!");
+                document.getElementById("telegramMessage").value = "";
+            } else {
+                const data = await res.json();
+                alert("Ошибка: " + (data.error || "неизвестная"));
+            }
+        });
+    </script>
+    <script src="/js/like_skript.js"></script>
+</body>
+</html>

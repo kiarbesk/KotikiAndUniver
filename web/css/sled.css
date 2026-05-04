@@ -1,0 +1,62 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.wrapper {
+    --color-start: red;
+    --color-end: violet;
+    --duration: 5s;
+    --delay: 0s;
+    --timing-function: linear;
+    border: 20px dotted var(--color-start);
+    padding: 20px;
+    animation: changeColors var(--duration) var(--timing-function) var(--delay) infinite alternate;
+}
+
+@keyframes changeColors {
+    0% {
+        border-color: red;
+        color: red;
+    }
+    16.666% {
+        border-color: orange;
+        color: orange;
+    }
+    33.333% {
+        border-color: yellow;
+        color: yellow;
+    }
+    50% {
+        border-color: green;
+        color: green;
+    }
+    66.666% {
+        border-color: blue;
+        color: blue;
+    }
+    83.333% {
+        border-color: indigo;
+        color: indigo;
+    }
+    100% {
+        border-color: violet;
+        color: violet;
+    }
+}
+
+.wrapper h1, .wrapper h2 {
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+.wrapper h1 {
+    font-size: 2em;
+}
+
+.wrapper h2 {
+    font-size: 1.5em;
+}

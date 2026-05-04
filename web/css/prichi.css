@@ -1,0 +1,48 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-image: url('otchanie.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0; 
+    animation: fadeIn 3s forwards; 
+}
+.wrapper {
+    max-width: 800px;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.6);
+    border: 10px dotted #290606;
+    border-radius: 10px;
+    opacity: 0; 
+}
+
+h1, ul {
+    opacity: 0; 
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1; 
+    }
+}
+
+@keyframes fadeInElements {
+    from {
+        opacity: 0; 
+    }
+    to {
+        opacity: 1; 
+    }
+}
+
+.wrapper {
+    animation: fadeInElements 1s forwards; 
+}
+
+h1, ul {
+    animation: fadeInElements 1s forwards; 
+}

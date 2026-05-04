@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  core:
+    build: ./core
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./core:/app
+    environment:
+      - DJANGO_SECRET_KEY="f8!0a_v)q=-m3hqr(zam$j21y3mh@n0)w(i32q4sj4s_4za7-w"
+      - TELEGRAM_BOT_TOKEN="7609001166:AAE9tj1jaubChxeGrCkyZ01CLkX6N_sVVNQ"
+      - TELEGRAM_CHAT_ID="1481961426"
+    command: python manage.py runserver 0.0.0.0:8000
+
+  web:
+    build: ./web
+    ports:
+      - "80:80"
+    depends_on:
+      - core

@@ -1,0 +1,49 @@
+body {
+    font-family: Papyros, sans-serif;
+    color: rgb(104, 63, 1);
+    background-color: #174928;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.form-container {
+    background:#509367;
+    padding: 55px;
+    border-radius: 5px;
+    box-shadow: 0 2px 15px rgb(255, 200, 1);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+button{
+    background-color: rgb(243, 248, 98);
+    color: rgb(104, 63, 1);
+    border: 1px solid rgb(255, 200, 1);
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgb(255, 200, 1);
+
+}
+input {
+    background-color: rgb(243, 248, 98);
+    width: 100%;
+    padding: 10px;
+    border: 1px solid rgb(255, 200, 1);
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgb(255, 200, 1);
+}
+
+input.error {
+    border-color: red;
+}
+
+input.success {
+    border-color: green;
+}
+
+.error-message {
+    color: red;
+    font-size: 12px;
+}

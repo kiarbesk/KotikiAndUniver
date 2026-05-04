@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Регистрация</title>
+        <link rel="stylesheet" href="/css/RegistrationStyle.css" />
+    </head>
+    <body>
+        <div class="form-container">
+            <form id="registrationForm">
+                <h2>Регистрация</h2>
+
+                <!-- Общие ошибки -->
+                <div
+                    id="nonFieldErrors"
+                    class="error-message"
+                    style="text-align: center; color: red; display: none"
+                ></div>
+
+                <div class="form-group">
+                    <label for="id_username">Логин:</label>
+                    <input
+                        type="text"
+                        id="id_username"
+                        required
+                        autocomplete="off"
+                    />
+                    <span class="error-message" id="usernameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="id_email">Email (опционально):</label>
+                    <input type="email" id="id_email" autocomplete="off" />
+                    <span class="error-message" id="emailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="id_password1">Пароль:</label>
+                    <input
+                        type="password"
+                        id="id_password1"
+                        required
+                        autocomplete="off"
+                    />
+                    <span class="error-message" id="password1Error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="id_password2">Повторите пароль:</label>
+                    <input
+                        type="password"
+                        id="id_password2"
+                        required
+                        autocomplete="off"
+                    />
+                    <span class="error-message" id="password2Error"></span>
+                </div>
+
+                <button type="submit">Готово</button>
+
+                <!-- Уведомление об успехе -->
+                <p
+                    id="message"
+                    style="text-align: center; margin-top: 20px; color: green"
+                ></p>
+            </form>
+
+            <p style="margin-top: 20px; text-align: center">
+                Уже есть аккаунт? <a href="/Login/">Войти</a>
+            </p>
+        </div>
+
+        <script src="/js/registration.js"></script>
+    </body>
+</html>
